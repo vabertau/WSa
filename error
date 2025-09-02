@@ -1,0 +1,13 @@
+Error: Invalid HTTP method: OPTIONS
+terminate called after throwing an instance of 'HttpRequestError'
+  what():  Invalid HTTP method: OPTIONS
+Aborted (core dumped)
+
+Error: Request body length is shorter than Content-Length.
+terminate called after throwing an instance of 'HttpRequestError'
+  what():  Request body length is shorter than Content-Length.
+Aborted (core dumped)
+
+Page CGI charge a l'infini
+
+Enlever toutes les execeptions et renvoyer les erreurs plus proprement

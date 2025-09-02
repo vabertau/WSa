@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>WebTester</title>
+	<link rel="stylesheet" href="webtester.css">
+	<link rel="script" href="webtester.js">
+</head>
+
+<body>
+
+	<div class="container">
+		<header class="header">
+			<h1>WebTester</h1>
+			<div class="status-badge" id="serverStatus">
+				<span>🚀</span>
+				<span>En attente de tests</span>
+			</div>
+		</header>
+
+		<div class="config-section">
+			<h2>📁 Configuration WebServ</h2>
+			<p>Uploadez votre fichier de configuration pour détecter automatiquement les serveurs et routes</p>
+
+			<div class="config-upload" onclick="document.getElementById('configInput').click()"
+				ondragover="handleConfigDragOver(event)" ondrop="handleConfigDrop(event)"
+				ondragleave="handleConfigDragLeave(event)">
+				<input type="file" id="configInput" style="display:none;" accept=".conf,.txt"
+					onchange="handleConfigSelect(this)">
+				<p>📄 Glissez votre fichier .conf ici ou cliquez pour sélectionner</p>
+				<p id="configFileName" style="margin-top: 1rem; font-weight: 600; color: #667eea;"></p>
+			</div>
+
+			<div id="serversList" class="server-list" style="display:none;">
+				<h3 style="grid-column: 1/-1; margin: 1rem 0; color: var(--text-primary);">🚀 Serveurs détectés :</h3>
+			</div>
+		</div>
+
+		<div class="stats">
+			<div class="stat-item">
+				<span class="stat-number" id="totalRequests">0</span>
+				<span>Requêtes</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-number" id="successRate">100%</span>
+				<span>Succès</span>
+			</div>
+			<div class="stat-item">
+				<span class="stat-number" id="avgResponse">0ms</span>
+				<span>Temps moy.</span>
+			</div>
+		</div>
+
+		<div class="test-grid">
+			<div class="test-card">
+				<h3><span class="test-icon">G</span>Test GET</h3>
+				<div class="form-group">
+					<label for="getUrl">URL:</label>
+					<input type="text" id="getUrl" value="http://localhost:8080/" placeholder="http://localhost:8080/">
+				</div>
+				<div class="form-group">
+					<label for="getHeaders">Headers (JSON):</label>
+					<textarea id="getHeaders" rows="3" placeholder='{"User-Agent": "WebServ-Tester/1.0"}'></textarea>
+				</div>
+				<button class="btn" onclick="testGet()">Tester GET</button>
+			</div>
+
+			<div class="test-card">
+				<h3><span class="test-icon">P</span>Test POST</h3>
+				<div class="method-tabs">
+					<button class="method-tab active" onclick="switchPostType('json')">JSON</button>
+					<button class="method-tab" onclick="switchPostType('form')">Form</button>
+					<button class="method-tab" onclick="switchPostType('file')">File</button>
+				</div>
+				<div class="form-group">
+					<label for="postUrl">URL:</label>
+					<input type="text" id="postUrl" value="http://localhost:8080/upload"
+						placeholder="http://localhost:8080/upload">
+				</div>
+				<div id="postJsonForm">
+					<div class="form-group">
+						<label for="postData">Data (JSON):</label>
+						<textarea id="postData" rows="4" placeholder='{"message": "Hello WebServ!"}'></textarea>
+					</div>
+				</div>
+				<div id="postFormData" style="display:none;">
+					<div class="form-group">
+						<label for="formKey">Clé:</label>
+						<input type="text" id="formKey" placeholder="name">
+					</div>
+					<div class="form-group">
+						<label for="formValue">Valeur:</label>
+						<input type="text" id="formValue" placeholder="value">
+					</div>
+				</div>
+				<div id="postFileForm" style="display:none;">
+					<div class="file-upload" onclick="document.getElementById('fileInput').click()">
+						<input type="file" id="fileInput" style="display:none;" onchange="handleFileSelect(this)">
+						<p>📁 Cliquez pour sélectionner un fichier</p>
+						<p id="fileName"></p>
+					</div>
+				</div>
+				<button class="btn" onclick="testPost()">Tester POST</button>
+			</div>
+
+			<div class="test-card">
+				<h3><span class="test-icon">D</span>Test DELETE</h3>
+				<div class="form-group">
+					<label for="deleteUrl">URL:</label>
+					<input type="text" id="deleteUrl" value="http://localhost:8080/delete"
+						placeholder="http://localhost:8080/delete">
+				</div>
+				<button class="btn" onclick="testDelete()">Tester DELETE</button>
+			</div>
+
+			<div class="test-card">
+				<h3><span class="test-icon">⚡</span>Test de Performance</h3>
+				<div class="form-group">
+					<label for="perfUrl">URL:</label>
+					<input type="text" id="perfUrl" value="http://localhost:8080/" placeholder="http://localhost:8080/">
+				</div>
+				<div class="form-group">
+					<label for="perfCount">Nombre de requêtes:</label>
+					<input type="number" id="perfCount" value="10" min="1" max="100">
+				</div>
+				<button class="btn" onclick="testPerformance()">Test de Charge</button>
+			</div>
+
+			<div class="test-card">
+				<h3><span class="test-icon">C</span>Test CGI</h3>
+				<div class="form-group">
+					<label for="cgiUrl">URL CGI:</label>
+					<input type="text" id="cgiUrl" value="http://localhost:8080/cgi-bin/test.py"
+						placeholder="http://localhost:8080/cgi-bin/test.py">
+				</div>
+				<div class="form-group">
+					<label for="cgiParams">Paramètres:</label>
+					<input type="text" id="cgiParams" placeholder="param1=value1&param2=value2">
+				</div>
+				<button class="btn" onclick="testCGI()">Tester CGI</button>
+			</div>
+		</div>
+
+		<div class="loading" id="loading">
+			<div class="spinner"></div>
+			<p>Test en cours...</p>
+		</div>
+
+		<div class="results" id="results" style="display:none;">
+			<h3>Résultats des Tests</h3>
+			<button class="reset-btn" onclick="resetStatsAndResults()">Réinitialiser</button>
+			<div id="resultsList"></div>
+		</div>
+	</div>
+
+	<script type="text/javascript" src="webtester.js"></script>
+</body>
+
+</html>

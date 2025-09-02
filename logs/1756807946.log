@@ -1,0 +1,11 @@
+[02/09/2025 12:12:36] [eventLoop/INFO] New client connected
+[02/09/2025 12:12:37] [eventLoop/INFO] Received message from client
+[02/09/2025 12:12:37] [GETIndexFile/INFO] Serving index file: index.html
+[02/09/2025 12:12:37] [GETFOLDER/INFO] Index file found
+[02/09/2025 12:12:37] [eventLoop/INFO] Received message from client
+[02/09/2025 12:12:37] [GET/INFO] File found
+[02/09/2025 12:12:37] [eventLoop/INFO] New client connected
+[02/09/2025 12:12:37] [eventLoop/INFO] Received message from client
+[02/09/2025 12:12:37] [GET/INFO] File found
+[02/09/2025 12:12:37] [eventLoop/INFO] Received message from client
+[02/09/2025 12:12:37] [GET/ERROR] File not found
